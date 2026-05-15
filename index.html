@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCS Website Audit — Confidential</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --crimson:    #BC1D2B;
+  --crimson-dk: #8a1420;
+  --crimson-lt: #fdf0f1;
+  --jet:        #111111;
+  --dark:       #2D2D2D;
+  --mid:        #555555;
+  --muted:      #888888;
+  --border:     #e8e8e8;
+  --bg:         #f9f8f7;
+  --white:      #ffffff;
+  --green:      #1c6c2e;
+  --green-lt:   #f0f7f2;
+  --amber:      #7a4f00;
+  --amber-lt:   #fffbf0;
+}
+html { scroll-behavior: smooth; }
+body { font-family: Tahoma, Geneva, sans-serif; background: var(--bg); color: var(--dark); font-size: 16px; line-height: 1.65; }
+h1,h2,h3,h4,nav,.mono,.badge,.eyebrow,.meta-lbl,.stat-num,.sec-eyebrow,.card-h,.sev,.btn { font-family: Montserrat, Arial, sans-serif; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 62px;
+  box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+}
+.nav-logo { font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--jet); }
+.nav-logo span { color: var(--crimson); }
+.nav-links { display: flex; gap: 2.5rem; }
+.nav-links a { font-family: Montserrat, Arial, sans-serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--crimson); }
+.nav-pill { font-family: Montserrat, Arial, sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--crimson); background: var(--crimson-lt); border: 1px solid rgba(188,29,43,0.2); padding: 4px 12px; border-radius: 20px; }
+
+/* HERO */
+.hero {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 140px 3rem 80px;
+  position: relative; overflow: hidden;
+}
+.hero-accent-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--crimson); }
+.hero-rule { position: absolute; top: 0; right: 0; bottom: 0; width: 42%; background: var(--bg); border-left: 1px solid var(--border); }
+.hero-inner { position: relative; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.hero-eyebrow { font-family: Montserrat, Arial, sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--crimson); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 10px; }
+.hero-eyebrow::before { content: ''; display: block; width: 28px; height: 2px; background: var(--crimson); }
+h1.hero-title { font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: clamp(2rem, 3.5vw, 3.2rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--jet); margin-bottom: 1.25rem; }
+h1.hero-title .red { color: var(--crimson); }
+.hero-sub { font-family: Tahoma, Geneva, sans-serif; font-size: 0.95rem; color: var(--mid); line-height: 1.75; margin-bottom: 2.5rem; }
+.hero-meta-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 2rem; }
+.hero-meta-panel h3 { font-family: Montserrat, Arial, sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
+.meta-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
+.meta-row:last-child { border-bottom: none; }
+.meta-k { font-family: Tahoma, Geneva, sans-serif; font-size: 0.82rem; color: var(--muted); }
+.meta-v { font-family: Montserrat, Arial, sans-serif; font-weight: 600; font-size: 0.82rem; color: var(--jet); }
+.hero-note { margin-top: 1.25rem; background: var(--crimson-lt); border-left: 3px solid var(--crimson); border-radius: 0 6px 6px 0; padding: 0.875rem 1rem; font-family: Tahoma, Geneva, sans-serif; font-size: 0.82rem; color: var(--dark); line-height: 1.6; }
+
+/* STAT STRIP */
+.stat-strip { background: var(--crimson); display: grid; grid-template-columns: repeat(4,1fr); }
+.stat-item { padding: 2.25rem 2rem; border-right: 1px solid rgba(255,255,255,0.18); }
+.stat-item:last-child { border-right: none; }
+.stat-num { font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 2.8rem; line-height: 1; color: var(--white); margin-bottom: 0.4rem; }
+.stat-lbl { font-family: Tahoma, Geneva, sans-serif; font-size: 0.8rem; color: rgba(255,255,255,0.85); line-height: 1.4; }
+
+/* SECTIONS */
+section { padding: 5rem 3rem; }
+.bg-white { background: var(--white); border-bottom: 1px solid var(--border); }
+.bg-off   { background: var(--bg); border-bottom: 1px solid var(--border); }
+.max-w { max-width: 1100px; margin: 0 auto; }
+.sec-eyebrow { font-family: Montserrat, Arial, sans-serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--crimson); margin-bottom: 0.875rem; display: flex; align-items: center; gap: 10px; }
+.sec-eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--crimson); }
+h2.sec-title { font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.15; letter-spacing: -0.01em; color: var(--jet); margin-bottom: 0.75rem; }
+.sec-desc { font-family: Tahoma, Geneva, sans-serif; font-size: 0.95rem; color: var(--mid); max-width: 560px; margin-bottom: 2.75rem; line-height: 1.7; }
+
+/* OPPORTUNITY CARDS */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px,1fr)); gap: 1.25rem; }
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid transparent;
+  border-radius: 8px;
+  padding: 1.75rem;
+  position: relative;
+  transition: box-shadow 0.2s, border-top-color 0.2s;
+}
+.card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.card.c-high { border-top-color: var(--crimson); }
+.card.c-mid  { border-top-color: #d4890a; }
+.card.c-low  { border-top-color: var(--border); }
+.card-eyebrow { font-family: Montserrat, Arial, sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 6px; }
+.c-high .card-eyebrow { color: var(--crimson); }
+.c-mid  .card-eyebrow { color: #d4890a; }
+.c-low  .card-eyebrow { color: var(--muted); }
+.card-eyebrow::before { content: ''; display: block; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.card h3 { font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--jet); margin-bottom: 0.625rem; }
+.card p  { font-family: Tahoma, Geneva, sans-serif; font-size: 0.84rem; color: var(--mid); line-height: 1.65; }
+
+/* PAGE TABLE */
+.ptbl { width: 100%; border-collapse: collapse; }
+.ptbl th { background: var(--bg); font-family: Montserrat, Arial, sans-serif; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 0.875rem 1.25rem; text-align: left; border-bottom: 2px solid var(--crimson); }
+.ptbl td { font-family: Tahoma, Geneva, sans-serif; font-size: 0.84rem; color: var(--mid); padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+.ptbl tr:hover td { background: #fafafa; }
+.pg-name { font-family: Montserrat, Arial, sans-serif !important; font-weight: 700 !important; font-size: 0.82rem !important; text-transform: uppercase; letter-spacing: 0.06em; color: var(--jet) !important; }
+.sev { display: inline-block; font-family: Montserrat, Arial, sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; }
+.sc { background: var(--crimson-lt); color: var(--crimson); }
+.sh { background: #fff7e6; color: #a05f00; }
+.sm { background: #f0f4ff; color: #3355aa; }
+
+/* BEFORE / AFTER */
+.ba-set { margin-bottom: 2.25rem; }
+.ba-loc { font-family: Montserrat, Arial, sans-serif; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.625rem; display: flex; align-items: center; gap: 8px; }
+.ba-loc::before { content: ''; display: block; width: 14px; height: 1px; background: var(--muted); }
+.ba-row { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: stretch; gap: 0; margin-bottom: 2px; }
+.ba-b { background: var(--crimson-lt); border: 1px solid rgba(188,29,43,0.18); border-radius: 6px 0 0 6px; padding: 1.1rem 1.4rem; }
+.ba-a { background: var(--green-lt);   border: 1px solid rgba(28,108,46,0.2);   border-radius: 0 6px 6px 0; padding: 1.1rem 1.4rem; }
+.ba-mid { display: flex; align-items: center; justify-content: center; background: var(--border); color: var(--muted); font-size: 0.85rem; }
+.ba-tag { font-family: Montserrat, Arial, sans-serif; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 5px; }
+.ba-b .ba-tag { color: var(--crimson); }
+.ba-a .ba-tag { color: var(--green); }
+.ba-b p { font-family: Tahoma, Geneva, sans-serif; font-size: 0.84rem; color: #7a2030; line-height: 1.55; }
+.ba-a p { font-family: Tahoma, Geneva, sans-serif; font-size: 0.84rem; color: #1c4f2a; line-height: 1.55; }
+
+/* GEN TABLE */
+.gtbl { width: 100%; border-collapse: collapse; }
+.gtbl th { background: var(--bg); font-family: Montserrat, Arial, sans-serif; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 0.875rem 1.25rem; text-align: left; border-bottom: 2px solid var(--crimson); }
+.gtbl td { font-family: Tahoma, Geneva, sans-serif; font-size: 0.84rem; padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.55; }
+.gtbl tr:hover td { background: #fafafa; }
+.cl { font-family: Montserrat, Arial, sans-serif !important; font-weight: 700 !important; font-size: 0.78rem !important; text-transform: uppercase; letter-spacing: 0.05em; color: var(--jet) !important; }
+.co { color: #9a3040; }
+.cn { color: var(--green); font-weight: 500; }
+
+/* HEADLINE OPTIONS */
+.hl-options { display: grid; gap: 1px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.hl-opt { display: grid; grid-template-columns: 140px 1fr; gap: 2rem; align-items: center; padding: 1.5rem 2rem; background: var(--white); border-bottom: 1px solid var(--border); transition: background 0.15s; }
+.hl-opt:last-child { border-bottom: none; }
+.hl-opt:hover { background: #fafafa; }
+.hl-opt.top { background: var(--crimson-lt); border-left: 4px solid var(--crimson); }
+.hl-badge { font-family: Montserrat, Arial, sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.hl-opt.top .hl-badge { color: var(--crimson); }
+.hl-text { font-family: Montserrat, Arial, sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--jet); line-height: 1.35; }
+
+/* COMPLIANCE */
+.ctbl { width: 100%; border-collapse: collapse; }
+.ctbl th { background: var(--bg); font-family: Montserrat, Arial, sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 0.875rem 1.25rem; text-align: left; border-bottom: 2px solid var(--crimson); }
+.ctbl td { font-family: Tahoma, Geneva, sans-serif; font-size: 0.82rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.55; }
+.ctbl tr:hover td { background: #fafafa; }
+.cphrase { color: var(--crimson); font-weight: 500; }
+.crisk   { color: var(--mid); }
+.cfix    { color: var(--green); }
+.ayes { font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 0.68rem; letter-spacing: 0.06em; color: var(--crimson); }
+.alow { font-family: Tahoma, Geneva, sans-serif; font-size: 0.78rem; color: var(--muted); }
+
+/* SAFETY */
+.sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px,1fr)); gap: 1px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.si { background: var(--white); padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; border-bottom: 1px solid var(--border); }
+.sph { font-family: Tahoma, Geneva, sans-serif; font-size: 0.78rem; color: var(--mid); }
+.sok  { font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 0.64rem; letter-spacing: 0.06em; color: #1c6c2e; white-space: nowrap; }
+.sflag{ font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 0.64rem; letter-spacing: 0.06em; color: var(--crimson); white-space: nowrap; }
+
+/* FOUNDER */
+.founder-card { background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--crimson); border-radius: 0 8px 8px 0; padding: 2.25rem; margin-bottom: 2rem; }
+.founder-card .fey { font-family: Montserrat, Arial, sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); margin-bottom: 1rem; }
+blockquote { font-family: Tahoma, Geneva, sans-serif; font-size: 1rem; line-height: 1.8; color: var(--dark); font-style: italic; border-left: none; margin: 1rem 0 1.25rem; }
+.fcap { font-family: Tahoma, Geneva, sans-serif; font-size: 0.78rem; color: var(--muted); }
+
+/* WHERE GRID */
+.wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 1.25rem; }
+.wi { background: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--crimson); border-radius: 0 0 8px 8px; padding: 1.5rem; }
+.wpage { font-family: Montserrat, Arial, sans-serif; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); margin-bottom: 0.625rem; }
+.wi p { font-family: Tahoma, Geneva, sans-serif; font-size: 0.84rem; color: var(--mid); line-height: 1.65; }
+
+/* ROADMAP */
+.roadmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px,1fr)); gap: 1.25rem; }
+.rm { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 2rem; position: relative; }
+.rm-week { font-family: Montserrat, Arial, sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); margin-bottom: 0.4rem; }
+.rm h3 { font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--jet); margin-bottom: 1.1rem; }
+.rm ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.rm li { font-family: Tahoma, Geneva, sans-serif; font-size: 0.84rem; color: var(--mid); padding-left: 1.1rem; position: relative; line-height: 1.5; }
+.rm li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--crimson); }
+.rm.urgent { border-top: 3px solid var(--crimson); }
+
+/* DISCLAIMER */
+.disc { background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--muted); border-radius: 0 6px 6px 0; padding: 1.25rem 1.5rem; font-family: Tahoma, Geneva, sans-serif; font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+/* FOOTER */
+footer { background: var(--jet); padding: 3rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem; border-top: 3px solid var(--crimson); }
+.flogo { font-family: Montserrat, Arial, sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); margin-bottom: 0.5rem; }
+.flogo span { color: var(--crimson); }
+.fmeta { font-family: Tahoma, Geneva, sans-serif; font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 1.8; }
+.fdisc { max-width: 380px; font-family: Tahoma, Geneva, sans-serif; font-size: 0.75rem; color: rgba(255,255,255,0.28); line-height: 1.65; }
+
+/* RESPONSIVE */
+@media (max-width: 860px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 110px 1.5rem 60px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-rule { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .stat-strip { grid-template-columns: 1fr 1fr; }
+  .ba-row { grid-template-columns: 1fr; }
+  .ba-b { border-radius: 6px 6px 0 0; }
+  .ba-a { border-radius: 0 0 6px 6px; }
+  .ba-mid { padding: 6px; }
+  .hl-opt { grid-template-columns: 1fr; gap: 0.5rem; }
+  footer { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Total <span>Cyber</span> Solutions</div>
+  <div class="nav-links">
+    <a href="#findings">Findings</a>
+    <a href="#rewrites">Rewrites</a>
+    <a href="#compliance">Compliance</a>
+    <a href="#founder">Positioning</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+  <div class="nav-pill">Confidential</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-accent-bar"></div>
+  <div class="hero-rule"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Website Audit &amp; Recommendations</div>
+      <h1 class="hero-title">Great foundation.<br><span class="red">Even better</span><br>opportunity.</h1>
+      <p class="hero-sub">totalcyber.com has real credibility — SDVOSB status, DoD experience, a strong team, and a clear mission. This audit shows where a few targeted updates can turn that credibility into visible, compelling trust for every visitor who lands on the site.</p>
+      <div class="hero-note">
+        The goal here isn't to list problems — it's to show what's possible with some focused updates to messaging, structure, and positioning.
+      </div>
+    </div>
+    <div>
+      <div class="hero-meta-panel">
+        <h3>Audit Details</h3>
+        <div class="meta-row"><span class="meta-k">Prepared by</span><span class="meta-v">Stephanie Non</span></div>
+        <div class="meta-row"><span class="meta-k">Date</span><span class="meta-v">May 2026</span></div>
+        <div class="meta-row"><span class="meta-k">Site reviewed</span><span class="meta-v">totalcyber.com</span></div>
+        <div class="meta-row"><span class="meta-k">Training site</span><span class="meta-v">training.totalcyber.com</span></div>
+        <div class="meta-row"><span class="meta-k">Perspective</span><span class="meta-v">B2B Marketing + Compliance</span></div>
+        <div class="meta-row"><span class="meta-k">Status</span><span class="meta-v">Confidential</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAT STRIP -->
+<div class="stat-strip">
+  <div class="stat-item"><div class="stat-num">7</div><div class="stat-lbl">High-impact updates to prioritize first</div></div>
+  <div class="stat-item"><div class="stat-num">6</div><div class="stat-lbl">Compliance phrases recommended for revision</div></div>
+  <div class="stat-item"><div class="stat-num">8</div><div class="stat-lbl">CTA improvements across the site</div></div>
+  <div class="stat-item"><div class="stat-num">#1</div><div class="stat-lbl">Opportunity: get the founder's story on the page</div></div>
+</div>
+
+<!-- FINDINGS -->
+<section class="bg-white" id="findings">
+  <div class="max-w">
+    <div class="sec-eyebrow">Key Opportunities</div>
+    <h2 class="sec-title">Where the Site Can Grow</h2>
+    <p class="sec-desc">Each of these is a chance to better reflect the credibility that's already there — the site just isn't showing it yet.</p>
+    <div class="cards-grid">
+
+      <div class="card c-high">
+        <div class="card-eyebrow">High Impact</div>
+        <h3>Bring the Founder Forward</h3>
+        <p>TCS is veteran-led and SDVOSB-certified — that's a real differentiator. A founder bio, photo, and brief founding story would make this immediately visible to any business or government visitor who lands on the site.</p>
+      </div>
+
+      <div class="card c-high">
+        <div class="card-eyebrow">High Impact</div>
+        <h3>Homepage Hero Message</h3>
+        <p>The current headline — "Providing Next Level Managed IT Services" — doesn't yet speak to who TCS serves or what sets it apart. A more specific headline would immediately help the right visitors self-identify and stay on the page.</p>
+      </div>
+
+      <div class="card c-high">
+        <div class="card-eyebrow">High Impact</div>
+        <h3>Services Page Structure</h3>
+        <p>The services are there, but the page currently shows nine "Learn More" links without visible service names. Adding plain-text titles and short descriptions would help visitors understand the offering — and help Google index it.</p>
+      </div>
+
+      <div class="card c-high">
+        <div class="card-eyebrow">High Impact — Quick Fix</div>
+        <h3>Address Consistency</h3>
+        <p>The Government page lists a Fairfax, VA address while the rest of the site uses Woodbridge, VA. Aligning these ensures visitors and procurement systems always see the correct, consistent location.</p>
+      </div>
+
+      <div class="card c-high">
+        <div class="card-eyebrow">High Impact — Language</div>
+        <h3>"Compliance, No Problem"</h3>
+        <p>This is a great sentiment, and the intent is clear — but the phrasing can read as a guarantee. A small reword keeps the confident tone while reducing any potential legal exposure under Virginia advertising standards.</p>
+      </div>
+
+      <div class="card c-mid">
+        <div class="card-eyebrow">Medium Impact</div>
+        <h3>Live Chat Widget</h3>
+        <p>The chat bubble appears on every page and always shows as offline. Configuring it to only show during business hours (or replacing it with a calendar link) would give visitors a better first impression of responsiveness.</p>
+      </div>
+
+      <div class="card c-mid">
+        <div class="card-eyebrow">Medium Impact</div>
+        <h3>Certification Badges</h3>
+        <p>The site mentions that staff hold numerous certifications — displaying the actual badge names or logos (Security+, CEH, CompTIA, etc.) turns that statement into a visible proof point that builds instant credibility.</p>
+      </div>
+
+      <div class="card c-mid">
+        <div class="card-eyebrow">Medium Impact</div>
+        <h3>Connect the Two Sites</h3>
+        <p>The main site and training.totalcyber.com don't link to each other. A simple navigation bridge in both directions would help visitors discover the full picture of what TCS offers.</p>
+      </div>
+
+    </div>
+
+    <!-- PAGE BY PAGE -->
+    <div class="sec-eyebrow" style="margin-top:4rem;">Page-by-Page Notes</div>
+    <div style="overflow-x:auto;margin-top:1.5rem;">
+      <table class="ptbl">
+        <thead>
+          <tr><th style="width:13%">Page</th><th style="width:65%">Observations</th><th style="width:12%">Priority</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="pg-name">Homepage</td><td>Hero headline is very general and doesn't yet speak to the target audience. The "Seven Big Reasons" section has strong content but may be hidden in a carousel where most visitors won't scroll. No call-to-action visible above the fold.</td><td><span class="sev sc">High</span></td></tr>
+          <tr><td class="pg-name">Services</td><td>Service cards currently render with only a "Learn More" link — no visible names or descriptions. Adding plain-text titles and brief summaries would improve both visitor clarity and search visibility significantly.</td><td><span class="sev sc">High</span></td></tr>
+          <tr><td class="pg-name">About</td><td>The headline "Your Dream. Our Mission." is a bit abstract for a B2B audience. The founding team and CEO are not listed, which is a missed opportunity on a page where prospects are specifically looking for "who are these people and should I trust them."</td><td><span class="sev sh">Medium–High</span></td></tr>
+          <tr><td class="pg-name">Government</td><td>Well-organized for a contracting audience — CAGE Code, DUNS, SAM UEI all present, which is great. The address discrepancy (Fairfax vs. Woodbridge) should be corrected, and a couple of superlative phrases on this page would benefit from softening.</td><td><span class="sev sh">Medium–High</span></td></tr>
+          <tr><td class="pg-name">Contact</td><td>Clean and easy to use. Chat widget shows as always offline — enabling it during business hours or removing it would improve the impression. The booking widget is near the bottom of the page; a button higher up would reduce friction.</td><td><span class="sev sm">Medium</span></td></tr>
+          <tr><td class="pg-name">Training Site</td><td>No visible link back to the main services site. Adding a mention of CA eligibility, military funding options, and the founder's military background would make this page more compelling for the service member audience it's targeting.</td><td><span class="sev sh">Medium–High</span></td></tr>
+          <tr><td class="pg-name">Blog</td><td>One post visible. The header "Take A Break And Read All About It" is a bit casual for a cybersecurity brand. Even a small content push — two posts a month — would build meaningful authority over time.</td><td><span class="sev sm">Low–Medium</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="bg-off" id="rewrites">
+  <div class="max-w">
+    <div class="sec-eyebrow">Copy Suggestions</div>
+    <h2 class="sec-title">Before &amp; After</h2>
+    <p class="sec-desc">Small wording changes with a big effect on how the site reads. Current copy on the left, suggested alternative on the right — each keeps the same intent but lands better.</p>
+
+    <div class="ba-set">
+      <div class="ba-loc">Homepage Hero</div>
+      <div class="ba-row">
+        <div class="ba-b"><span class="ba-tag">Current</span><p>"Providing Next Level Managed IT Services"</p></div>
+        <div class="ba-mid">→</div>
+        <div class="ba-a"><span class="ba-tag">Suggested</span><p>"Cybersecurity-First Managed IT for Businesses That Can't Afford a Breach"</p></div>
+      </div>
+    </div>
+
+    <div class="ba-set">
+      <div class="ba-loc">Homepage Benefits</div>
+      <div class="ba-row">
+        <div class="ba-b"><span class="ba-tag">Current</span><p>"Compliance, No Problem"</p></div>
+        <div class="ba-mid">→</div>
+        <div class="ba-a"><span class="ba-tag">Suggested</span><p>"Compliance-Aligned IT Support — We Help You Build the Framework Your Business Requires"</p></div>
+      </div>
+      <div class="ba-row" style="margin-top:2px">
+        <div class="ba-b"><span class="ba-tag">Current</span><p>"Hassle FREE IT Services"</p></div>
+        <div class="ba-mid">→</div>
+        <div class="ba-a"><span class="ba-tag">Suggested</span><p>"Hassle-Free IT Services — Responsive, Reliable, and Straightforward"</p></div>
+      </div>
+    </div>
+
+    <div class="ba-set">
+      <div class="ba-loc">Government Page</div>
+      <div class="ba-row">
+        <div class="ba-b"><span class="ba-tag">Current</span><p>"With unrivaled threat intelligence and an industry-leading zero trust approach"</p></div>
+        <div class="ba-mid">→</div>
+        <div class="ba-a"><span class="ba-tag">Suggested</span><p>"A proven threat intelligence program and zero trust approach built from federal and defense experience"</p></div>
+      </div>
+    </div>
+
+    <div class="ba-set">
+      <div class="ba-loc">About Page</div>
+      <div class="ba-row">
+        <div class="ba-b"><span class="ba-tag">Current</span><p>"Your Dream. Our Mission."</p></div>
+        <div class="ba-mid">→</div>
+        <div class="ba-a"><span class="ba-tag">Suggested</span><p>"Your Security. Our Mission."</p></div>
+      </div>
+      <div class="ba-row" style="margin-top:2px">
+        <div class="ba-b"><span class="ba-tag">Current</span><p>"We treat your environment as if we are working on our own equipment. Our work is not complete until you are satisfied."</p></div>
+        <div class="ba-mid">→</div>
+        <div class="ba-a"><span class="ba-tag">Suggested</span><p>Replace with a specific commitment — response times, SLAs, or a clear support promise that's unique to TCS.</p></div>
+      </div>
+    </div>
+
+    <div class="ba-set">
+      <div class="ba-loc">Blog Header</div>
+      <div class="ba-row">
+        <div class="ba-b"><span class="ba-tag">Current</span><p>"Take A Break And Read All About It"</p></div>
+        <div class="ba-mid">→</div>
+        <div class="ba-a"><span class="ba-tag">Suggested</span><p>"Cybersecurity Insights for Business Leaders"</p></div>
+      </div>
+    </div>
+
+    <!-- CTA TABLE -->
+    <div class="sec-eyebrow" style="margin-top:4rem;">CTA Suggestions by Page</div>
+    <div style="overflow-x:auto;margin-top:1.5rem;">
+      <table class="gtbl">
+        <thead><tr><th>Location</th><th>Current CTA</th><th>Suggested CTA</th></tr></thead>
+        <tbody>
+          <tr><td class="cl">Homepage Hero</td><td class="co">"Book a Free Consultation"</td><td class="cn">"Schedule Your No-Obligation Discovery Call"</td></tr>
+          <tr><td class="cl">Homepage (secondary)</td><td class="co">(none visible)</td><td class="cn">"See What's Putting Your Business at Risk — Start With a 30-Minute Conversation"</td></tr>
+          <tr><td class="cl">Services Page</td><td class="co">(missing / broken)</td><td class="cn">"Find the Right Plan for Your Business — Talk to a Specialist"</td></tr>
+          <tr><td class="cl">About Page</td><td class="co">"Learn More"</td><td class="cn">"See How We've Helped Businesses Like Yours"</td></tr>
+          <tr><td class="cl">Government Page</td><td class="co">"Download Capabilities Statement"</td><td class="cn">Keep as-is — this is strong. Consider adding: "Talk to Our Team About Your Contract Requirements"</td></tr>
+          <tr><td class="cl">Contact Page</td><td class="co">"Free Consultation"</td><td class="cn">"Book a Discovery Call — Tell Us About Your Business"</td></tr>
+          <tr><td class="cl">Training Site</td><td class="co">"Click here to see our courses"</td><td class="cn">"Explore Training Paths" or "Start Your Cybersecurity Career Today"</td></tr>
+          <tr><td class="cl">Training → Main Site</td><td class="co">(no link exists)</td><td class="cn">"Protect Your Business Too — Explore Our Managed IT Services"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- HEADLINE OPTIONS -->
+    <div class="sec-eyebrow" style="margin-top:4rem;">Homepage Headline Options</div>
+    <div class="hl-options" style="margin-top:1.5rem;">
+      <div class="hl-opt top">
+        <div class="hl-badge">★ Recommended<br>B2B / SMB</div>
+        <div class="hl-text">"Cybersecurity-First Managed IT for Businesses That Can't Afford a Breach"</div>
+      </div>
+      <div class="hl-opt">
+        <div class="hl-badge">Government<br>Contractors</div>
+        <div class="hl-text">"Enterprise-Grade Cybersecurity and Managed IT — Built for Government Contractors and Growing Businesses"</div>
+      </div>
+      <div class="hl-opt">
+        <div class="hl-badge">Veteran<br>Positioning</div>
+        <div class="hl-text">"Mission-Tested Cybersecurity and Managed IT for Businesses That Need More Than Basic IT Support"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE -->
+<section class="bg-white" id="compliance">
+  <div class="max-w">
+    <div class="sec-eyebrow">Compliance Review</div>
+    <h2 class="sec-title">A Few Phrases Worth Revisiting</h2>
+    <p class="sec-desc">These are flagged under Virginia's Consumer Protection Act (Va. Code § 59.1-196 et seq.). None of them are major issues — but small rewrites now prevent bigger headaches later. Attorney review is recommended before publishing changes.</p>
+
+    <div style="overflow-x:auto">
+      <table class="ctbl">
+        <thead>
+          <tr><th style="width:22%">Phrase / Location</th><th style="width:30%">Why It's Worth Revisiting</th><th style="width:34%">Suggested Alternative</th><th style="width:14%">Attorney Review?</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cphrase">"Compliance, No Problem"<br><small style="color:var(--muted)">Homepage benefits</small></td>
+            <td class="crisk">The phrasing can read as a compliance guarantee. A small reword keeps the confident tone without the legal exposure.</td>
+            <td class="cfix">"Compliance-Aligned IT Support — We Help You Build the Framework Your Business Requires"</td>
+            <td><span class="ayes">Recommended</span></td>
+          </tr>
+          <tr>
+            <td class="cphrase">"BOOK A FREE CONSULTATION"<br><small style="color:var(--muted)">Homepage CTA</small></td>
+            <td class="crisk">If there are any conditions on the offer (geography, company size, etc.), they should be disclosed. If it's truly unconditional, the risk is low.</td>
+            <td class="cfix">"Schedule Your No-Obligation Discovery Call"</td>
+            <td><span class="alow">Low if unconditional</span></td>
+          </tr>
+          <tr>
+            <td class="cphrase">"Hassle FREE IT Services"<br><small style="color:var(--muted)">Homepage benefits</small></td>
+            <td class="crisk">ALL CAPS "FREE" can be read as a price claim under FTC guidelines adopted by Virginia. Simple formatting fix.</td>
+            <td class="cfix">"Hassle-Free IT Services — Responsive, Reliable, and Straightforward"</td>
+            <td><span class="ayes">Recommended</span></td>
+          </tr>
+          <tr>
+            <td class="cphrase">"Unrivaled threat intelligence… industry-leading zero trust"<br><small style="color:var(--muted)">Government page</small></td>
+            <td class="crisk">Superlative claims ("unrivaled," "industry-leading") typically require supporting evidence. The underlying capability is real — just worth expressing differently.</td>
+            <td class="cfix">"A proven threat intelligence program and zero trust approach built from federal and defense experience"</td>
+            <td><span class="ayes">Recommended</span></td>
+          </tr>
+          <tr>
+            <td class="cphrase">"TCS helps you attain effective security"<br><small style="color:var(--muted)">Government page</small></td>
+            <td class="crisk">"Effective" implies an outcome standard. Slight reword removes that implication while keeping the message.</td>
+            <td class="cfix">"TCS helps you build a stronger, more resilient security posture to keep pace with evolving threats"</td>
+            <td><span class="alow">Low — easy reword</span></td>
+          </tr>
+          <tr>
+            <td class="cphrase">Address discrepancy<br><small style="color:var(--muted)">Fairfax vs. Woodbridge</small></td>
+            <td class="crisk">Two different addresses appear on the same site. Worth aligning across all pages and verifying against SAM.gov registration to avoid procurement complications.</td>
+            <td class="cfix">Confirm the current registered address and update all pages to match. Verify against SAM.gov.</td>
+            <td><span class="ayes">Recommended</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-eyebrow" style="margin-top:4rem;">Cybersecurity Claim Safety Check</div>
+    <p style="font-size:0.84rem;color:var(--mid);margin:1rem 0 1.5rem;font-family:Tahoma,Geneva,sans-serif;">High-risk phrases checked across all pages — most are clear:</p>
+    <div class="sgrid">
+      <div class="si"><span class="sph">"guaranteed protection"</span><span class="sok">✓ Clear</span></div>
+      <div class="si"><span class="sph">"fully secure"</span><span class="sok">✓ Clear</span></div>
+      <div class="si"><span class="sph">"prevent all cyberattacks"</span><span class="sok">✓ Clear</span></div>
+      <div class="si"><span class="sph">"100% compliant"</span><span class="sok">✓ Clear</span></div>
+      <div class="si"><span class="sph">"eliminate risk"</span><span class="sok">✓ Clear</span></div>
+      <div class="si"><span class="sph">"approved by the government"</span><span class="sok">✓ Clear</span></div>
+      <div class="si"><span class="sph">"military-grade security"</span><span class="sok">✓ Clear</span></div>
+      <div class="si"><span class="sph">"DoD-level protection"</span><span class="sok">✓ Clear</span></div>
+      <div class="si"><span class="sph">"compliance guaranteed"</span><span class="sok">✓ Clear</span></div>
+      <div class="si"><span class="sph">"insurance approved"</span><span class="sok">✓ Clear</span></div>
+      <div class="si"><span class="sph">"Compliance, No Problem"</span><span class="sflag">↑ See above</span></div>
+      <div class="si"><span class="sph">"unrivaled" / "industry-leading"</span><span class="sflag">↑ See above</span></div>
+    </div>
+    <p style="font-size:0.82rem;color:var(--muted);margin-top:1.5rem;font-family:Tahoma,Geneva,sans-serif;line-height:1.65;">The site is largely clean on this front — the two flagged items above are the only items that need attention, and both are simple rewrites.</p>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="bg-off" id="founder">
+  <div class="max-w">
+    <div class="sec-eyebrow">Founder &amp; Veteran Positioning</div>
+    <h2 class="sec-title">The Story Worth Telling</h2>
+    <p class="sec-desc">TCS mentions SDVOSB status, but the founder's story — the military background that makes that status meaningful — isn't on the page yet. For businesses and government contractors, that story builds a kind of trust that credentials alone can't replicate.</p>
+
+    <div class="founder-card">
+      <div class="fey">Suggested Trust Copy — Homepage</div>
+      <blockquote>"Total Cyber Solutions was founded by a military veteran who spent years in defense and government cybersecurity environments. That experience shaped a simple conviction: businesses and service members deserve cybersecurity support that is disciplined, honest, and built around mission success — not vendor upsells. When you work with TCS, you work with a team that has operated under real pressure and understands what is actually at stake."</blockquote>
+      <p class="fcap">Customize with the founder's name, branch, and years of service before publishing. The specifics make it credible — and memorable.</p>
+    </div>
+
+    <div class="wgrid" style="margin-top:1.5rem;">
+      <div class="wi">
+        <div class="wpage">Homepage</div>
+        <p>A founder pull-quote or headshot + 2-sentence bio in the hero section creates human connection immediately — before a visitor has to scroll or click anything.</p>
+      </div>
+      <div class="wi">
+        <div class="wpage">About Page</div>
+        <p>This is where the full founder bio belongs: branch of service, years served, roles held, and the motivation behind founding TCS. Right now the page speaks about "employees" generically — the founder's voice would change that completely.</p>
+      </div>
+      <div class="wi">
+        <div class="wpage">Government Page</div>
+        <p>SDVOSB status is already listed — great. Adding the founder's name and a one-line background gives contracting officers what they often look for: who is actually running this company.</p>
+      </div>
+      <div class="wi">
+        <div class="wpage">Training Site</div>
+        <p>Service members choosing a CA-funded training provider want to know the people behind the curriculum understand their world. The founder's military background is a natural differentiator here that currently isn't mentioned.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="bg-white" id="roadmap">
+  <div class="max-w">
+    <div class="sec-eyebrow">Next Steps</div>
+    <h2 class="sec-title">A Clear Path Forward</h2>
+    <p class="sec-desc">These updates are organized by impact and speed — the highest-value actions are also among the quickest to implement.</p>
+
+    <div class="roadmap">
+      <div class="rm urgent">
+        <div class="rm-week">Week 1</div>
+        <h3>Quick Wins</h3>
+        <ul>
+          <li>Rewrite the homepage hero headline</li>
+          <li>Align the address across all pages — verify against SAM.gov</li>
+          <li>Replace "Compliance, No Problem" with updated phrasing</li>
+          <li>Soften the superlatives on the Government page</li>
+          <li>Attorney review of the five flagged phrases</li>
+        </ul>
+      </div>
+      <div class="rm">
+        <div class="rm-week">Weeks 2–3</div>
+        <h3>Build Trust</h3>
+        <ul>
+          <li>Add founder bio and photo to homepage and About page</li>
+          <li>Fix Services page — add visible names and descriptions for each service</li>
+          <li>Update all "Free Consultation" references to compliant language</li>
+          <li>Check that all nine "Learn More" links work correctly</li>
+        </ul>
+      </div>
+      <div class="rm">
+        <div class="rm-week">Weeks 4–6</div>
+        <h3>Convert Visitors</h3>
+        <ul>
+          <li>Add a downloadable CMMC readiness checklist behind email capture</li>
+          <li>Add certification logos to the About and Services pages</li>
+          <li>Configure or remove the offline chat widget</li>
+          <li>Link the training site and main site to each other</li>
+        </ul>
+      </div>
+      <div class="rm">
+        <div class="rm-week">Ongoing</div>
+        <h3>Build Authority</h3>
+        <ul>
+          <li>2 blog posts/month on CMMC, cybersecurity, and government contracting topics</li>
+          <li>Add 2–3 anonymized client outcome statements</li>
+          <li>Add CA eligibility info to the training subdomain</li>
+          <li>Add a trust bar below the nav: SDVOSB · 20+ Years · U.S.-Based · CMMC Aligned</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="disc" style="margin-top:3rem;">
+      <strong style="font-family:Montserrat,Arial,sans-serif;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase">Note:</strong> This audit is provided for marketing and general compliance awareness purposes only — it is not legal advice. For the flagged compliance phrases, consultation with a Virginia-licensed attorney is recommended before publishing any updated content.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="flogo">Total <span>Cyber</span> Solutions</div>
+    <div class="fmeta">Website Audit &amp; Strategic Recommendations<br>Prepared by Stephanie Non &nbsp;·&nbsp; May 2026<br>totalcyber.com &nbsp;·&nbsp; training.totalcyber.com</div>
+  </div>
+  <div class="fdisc">Confidential — for internal use by Total Cyber Solutions leadership only. All recommendations are advisory. Compliance review does not constitute legal advice.</div>
+</footer>
+
+</body>
+</html>
